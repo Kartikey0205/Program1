@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Секундомер</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 100px; }
+    #time { font-size: 48px; margin-bottom: 20px; }
+    button { font-size: 18px; margin: 5px; padding: 10px 20px; }
+  </style>
+</head>
+<body>
+  <div id="time">00:00:00</div>
+  <button onclick="start()">Старт</button>
+  <button onclick="stop()">Стоп</button>
+  <button onclick="reset()">Сброс</button>
+
+  <script>
+    let startTime, updatedTime, difference, tInterval;
+    let running = false;
+
+    function updateDisplay() {
+      updatedTime = new Date().getTime();
+      difference = updatedTime - startTime;
+
+      let hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+      let minutes = Math.floor((difference / (1000 * 60)) % 60);
+      let seconds = Math.floor((difference / 1000) % 60);
+
+      hours = (hours < 10) ? "0" + hours : hours;
+      minutes = (minutes < 10) ? "0" + minutes : minutes;
+      seconds = (seconds < 10) ? "0" + seconds : seconds;
+
+      document.getElementById("time").innerText = `${hours}:${minutes}:${seconds}`;
+    }
+
+    function start() {
+      if (!running) {
+        startTime = new Date().getTime() - (difference || 0);
+        tInterval = setInterval(updateDisplay, 1000);
+        running = true;
+      }
+    }
+
+    function stop() {
+      clearInterval(tInterval);
+      running = false;
+    }
+
+    function reset() {
+      clearInterval(tInterval);
+      running = false;
+      difference = 0;
+      document.getElementById("time").innerText = "00:00:00";
+    }
+  </script>
+</body>
+</html>
